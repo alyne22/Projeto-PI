@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio Escolar & Feedback - Nutrição e Bem-Estar</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2b6cb0;
+            --primary-dark: #2c5282;
+            --accent: #ed8936;
+            --success: #48bb78;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+            padding: 3.5rem 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Estatísticas Rápidas */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.25rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .stat-number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Seção do Cardápio */
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-header {
+            background-color: #ebf8ff;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .meal-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meal-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .meal-desc {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .tag-badge {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #4a5568;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 4px;
+            font-weight: 500;
+            width: fit-content;
+        }
+
+        /* Seção de Feedback */
+        .feedback-section {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            max-width: 750px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        select, textarea, input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, textarea:focus, input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        .rating-group {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .rating-btn {
+            background: #edf2f7;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .rating-btn.active, .rating-btn:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 0.85rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Lista de Feedbacks e Filtros */
+        .feedback-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .feedback-list {
+            margin-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.5rem;
+        }
+
+        .feedback-item {
+            background-color: #f7fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent);
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-item h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #2d3748;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        @media(max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .feedback-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🥗 Cardápio Escolar Nutritivo</h1>
+        <p>Acompanhe as refeições da semana, conheça os nutrientes e deixe sua opinião!</p>
+    </header>
+
+    <div class="container">
+        <!-- Estatísticas Rápidas -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="totalFeedbacks">0</div>
+                <div class="stat-label">Feedbacks Recebidos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Aprovado por Nutricionistas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5 Dias</div>
+                <div class="stat-label">Cardápio Balanceado</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Cardápio da Semana (Segunda a Sexta)</h2>
+        
+        <div class="menu-grid">
+            <!-- Segunda -->
+            <div class="menu-card">
+                <div class="menu-header">Segunda-feira <span>📅</span></div>
+                <div class="menu-body">
+                    <div class="meal-item">
+                        <div class="meal-title">Almoço</div>
+                        <div class="meal-desc">Arroz, feijão, frango grelhado com legumes ao vapor e suco natural de laranja.</div>
+                        <span class="tag-badge">Rico em Proteína e Vitamina C</span>
+                    </div>
+                    <hr style="border:0; border-top:1px solid #edf2f7;">
+                    <div class="meal-item">
+                        <div class="meal-title">Lanche das 16h20</div>
+                        <div class="meal-desc">Vitamina de banana com aveia e biscoito integral.</div>
+                        <span class="tag-badge">Energético</span>
+                    </div>
+                    <hr style="border:0; border-top:1px solid #edf2f7;">
+                    <div class="meal-item">
+                        <div class="meal-title">Lanche das 19h00</div>
+                        <div class="meal-desc">Pão integral com queijo branco e chá de camomila.</div>
+                        <span class="tag-badge">Leve / Calmante</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terça -->
+            <div class="menu-card">
+                <div class="menu-header">Terça-feira <span>📅</span></div>
+                <div class="menu-body">
+                    <div class="meal-item">
+                        <div class="meal-title">Almoço</div>
+                        <div class="meal-desc">Arroz, feijão, carne moída refogada com batata e salada de alface e tomate.</div>
+                        <span class="tag-badge">Ferro & Fibras</span>
+                    </div>
+                    <hr style="border:0; border-top:1px solid #edf2f7;">
+                    <div class="meal-item">
+                        <div class="meal-title">Lanche das 16h20</div>
+                        <div class="meal-desc">Salada de frutas frescas da estação.</div>
+                        <span class="tag-badge">Vitaminas Variadas</span>
+                    </div>
+                    <hr style="border:0; border-top:1px solid #edf2f7;">
+                    <div class="meal-item">
+                        <div class="meal-title">Lanche das 19h00</div>
+                        <div class="meal-desc">Sopa de legumes quentinha com torradas.</div>
+                        <span class="tag-badge">Confortável</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quarta -->
+            <div class="menu-card">
+                <div class="menu-header">Quarta-feira <span>📅</span></div>
+                <div class="menu-body">
+                    <div class="meal-item">
+                        <div class="meal-title">Almoço</div>
+                        <div class="meal-desc">Macarrão à bolonhesa, purê de batatas e suco de maracujá.</div>
+                        <span class="tag-badge">Carboidrato Energético</span>
+                    </div>
+                    <hr style="border:0; border-top:1px solid #edf2f7;">
+                    <div class="meal-item">
+                        <div class="meal-title">Lanche das 16h20</div>
+                        <div class="meal-desc">Bolo caseiro de cenoura com cobertura leve de chocolate.</div>
+                        <span class="tag-badge">Especial do Dia</span>
+                    </div>
+                    <hr style="border:0; border-top:1px solid #edf2f7;">
+                    <div class="meal-item">
+                        <div class="meal-title">Lanche das 19h00</div>
+                        <div class="meal-desc">Sanduíche natural de frango desfiado com cenoura ralada.</div>
+                        <span class="tag-badge">Nutritivo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quinta -->
+            <div class="menu-card">
+                <div class="menu-header">Quinta-feira <span>📅</span></div>
+                <div class="menu-body">
+                    <div class="meal-item">
+                        <div class="meal-title">Almoço</div>
+                        <div class="meal-desc">Arroz integral, feijão, iscas de peixe grelhado e brócolis cozido.</div>
+                        <span class="tag-badge">Ômega-3 e Fibras</span>
+                    </div>
+                    <hr style="border:0; border-top:1px solid #edf2f7;">
+                    <div class="meal-item">
+                        <div class="meal-title">Lanche das 16h20</div>
+                        <div class="meal-desc">Iogurte natural com granola e mel.</div>
+                        <span class="tag-badge">Cálcio & Proteína</span>
+                    </div>
+                    <hr style="border:0; border-top:1px solid #edf2f7;">
+                    <div class="meal-item">
+                        <div class="meal-title">Lanche das 19h00</div>
+                        <div class="meal-desc">Cuscuz com ovo mexido e suco.</div>
+                        <span class="tag-badge">Tradicional</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sexta -->
+            <div class="menu-card" style="border-top-color: var(--accent);">
+                <div class="menu-header">Sexta-feira <span>🎉</span></div>
+                <div class="menu-body">
+                    <div class="meal-item">
+                        <div class="meal-title">Almoço</div>
+                        <div class="meal-desc">Feijoada leve (com carnes magras), arroz, couve refogada e laranja.</div>
+                        <span class="tag-badge">Clássico Brasileiro</span>
+                    </div>
+                    <hr style="border:0; border-top:1px solid #edf2f7;">
+                    <div class="meal-item">
+                        <div class="meal-title">Lanche das 16h20</div>
+                        <div class="meal-desc">Pão de queijo quentinho com suco de uva integral.</div>
+                        <span class="tag-badge">Favorito da Turma</span>
+                    </div>
+                    <hr style="border:0; border-top:1px solid #edf2f7;">
+                    <div class="meal-item">
+                        <div class="meal-title">Lanche das 19h00</div>
+                        <div class="meal-desc">Crepioca de queijo branco com ervas finas.</div>
+                        <span class="tag-badge">Proteico</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Feedback -->
+        <section class="feedback-section">
+            <h2 class="section-title" style="margin-bottom: 1rem;">Central de Opiniões</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 1.5rem;">O que você achou das refeições? Sua opinião ajuda a nutrir o futuro!</p>
+            
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="studentName">Seu Nome ou Turma (Opcional)</label>
+                    <input type="text" id="studentName" placeholder="Ex: Maria - 9º Ano">
+                </div>
+
+                <div class="form-group">
+                    <label for="feedbackDay">Dia da Refeição</label>
+                    <select id="feedbackDay" required>
+                        <option value="">Selecione o dia correspondente</option>
+                        <option value="Segunda-feira">Segunda-feira</option>
+                        <option value="Terça-feira">Terça-feira</option>
+                        <option value="Quarta-feira">Quarta-feira</option>
+                        <option value="Quinta-feira">Quinta-feira</option>
+                        <option value="Sexta-feira">Sexta-feira</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Avaliação Geral</label>
+                    <div class="rating-group" id="ratingGroup">
+                        <button type="button" class="rating-btn" data-value="⭐ Ruim">⭐ Ruim</button>
+                        <button type="button" class="rating-btn" data-value="⭐⭐⭐ Regular">⭐⭐⭐ Regular</button>
+                        <button type="button" class="rating-btn active" data-value="⭐⭐⭐⭐⭐ Excelente">⭐⭐⭐⭐⭐ Excelente</button>
+                    </div>
+                    <input type="hidden" id="selectedRating" value="⭐⭐⭐⭐⭐ Excelente">
+                </div>
+
+                <div class="form-group">
+                    <label for="feedbackComment">Comentário ou Sugestão de Melhoria</label>
+                    <textarea id="feedbackComment" rows="4" placeholder="Ex: O frango estava ótimo, mas adoraríamos mais suco de uva nos dias quentes!"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Enviar Feedback</button>
+            </form>
+
+            <div class="feedback-list" id="feedbackList">
+                <div class="feedback-list-header">
+                    <h3 style="font-size: 1.1rem; color: var(--primary-dark);">Últimos Feedbacks Enviados:</h3>
+                    <select id="filterDay" style="width: auto; padding: 0.4rem; font-size: 0.85rem;">
+                        <option value="todos">Filtrar por dia (Todos)</option>
+                        <option value="Segunda-feira">Segunda-feira</option>
+                        <option value="Terça-feira">Terça-feira</option>
+                        <option value="Quarta-feira">Quarta-feira</option>
+                        <option value="Quinta-feira">Quinta-feira</option>
+                        <option value="Sexta-feira">Sexta-feira</option>
+                    </select>
+                </div>
+                <!-- Injetado dinamicamente -->
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Escola Exemplo - Nutrição e Bem-Estar. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const ratingButtons = document.querySelectorAll('.rating-btn');
+        const selectedRatingInput = document.getElementById('selectedRating');
+        const totalFeedbacksEl = document.getElementById('totalFeedbacks');
+        const filterDaySelect = document.getElementById('filterDay');
+
+        ratingButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                ratingButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedRatingInput.value = btn.getAttribute('data-value');
+            });
+        });
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        function loadFeedbacks() {
+            const feedbacks = JSON.parse(localStorage.getItem('school_feedbacks')) || [];
+            const selectedFilter = filterDaySelect.value;
+            
+            totalFeedbacksEl.textContent = feedbacks.length;
+            
+            let html = `
+                <div class="feedback-list-header">
+                    <h3 style="font-size: 1.1rem; color: var(--primary-dark);">Últimos Feedbacks Enviados:</h3>
+                    <select id="filterDay" style="width: auto; padding: 0.4rem; font-size: 0.85rem;" onchange="loadFeedbacks()">
+                        <option value="todos" ${selectedFilter === 'todos' ? 'selected' : ''}>Filtrar por dia (Todos)</option>
+                        <option value="Segunda-feira" ${selectedFilter === 'Segunda-feira' ? 'selected' : ''}>Segunda-feira</option>
+                        <option value="Terça-feira" ${selectedFilter === 'Terça-feira' ? 'selected' : ''}>Terça-feira</option>
+                        <option value="Quarta-feira" ${selectedFilter === 'Quarta-feira' ? 'selected' : ''}>Quarta-feira</option>
+                        <option value="Quinta-feira" ${selectedFilter === 'Quinta-feira' ? 'selected' : ''}>Quinta-feira</option>
+                        <option value="Sexta-feira" ${selectedFilter === 'Sexta-feira' ? 'selected' : ''}>Sexta-feira</option>
+                    </select>
+                </div>
+            `;
+            
+            const filteredFeedbacks = selectedFilter === 'todos' 
+                ? feedbacks 
+                : feedbacks.filter(item => item.day === selectedFilter);
+
+            if (filteredFeedbacks.length === 0) {
+                html += '<p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin-top: 1rem;">Nenhum feedback encontrado para esta seleção.</p>';
+            } else {
+                filteredFeedbacks.slice(-5).reverse().forEach(item => {
+                    html += `
+                        <div class="feedback-item">
+                            <h4>${escapeHTML(item.day)} — ${escapeHTML(item.name)} (${escapeHTML(item.rating)})</h4>
+                            <p style="font-size: 0.95rem;">${escapeHTML(item.comment || 'Sem comentário adicional.')}</p>
+                        </div>
+                    `;
+                });
+            }
+            document.getElementById('feedbackList').innerHTML = html;
+        }
+
+        const feedbackForm = document.getElementById('feedbackForm');
+        feedbackForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('studentName').value.trim() || 'Estudante Anônimo';
+            const day = document.getElementById('feedbackDay').value;
+            const rating = selectedRatingInput.value;
+            const comment = document.getElementById('feedbackComment').value.trim();
+
+            const newFeedback = { name, day, rating, comment };
+
+            const feedbacks = JSON.parse(localStorage.getItem('school_feedbacks')) || [];
+            feedbacks.push(newFeedback);
+            localStorage.setItem('school_feedbacks', JSON.stringify(feedbacks));
+
+            feedbackForm.reset();
+            ratingButtons.forEach(b => b.classList.remove('active'));
+            ratingButtons[2].classList.add('active');
+            selectedRatingInput.value = "⭐⭐⭐⭐⭐ Excelente";
+
+            loadFeedbacks();
+            alert('Feedback enviado com sucesso! Agradecemos sua colaboração para melhorar nossas refeições.');
+        });
+
+        loadFeedbacks();
+    </script>
+</body>
+</html>
