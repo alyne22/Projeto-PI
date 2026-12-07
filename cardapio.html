@@ -82,7 +82,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 2rem;
+            padding: 0 1.5rem;
             box-shadow: var(--shadow-sm);
         }
 
@@ -103,17 +103,17 @@
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.75rem;
         }
 
         .btn-auth-nav {
             background-color: var(--primary);
             color: white;
             border: none;
-            padding: 0.55rem 1.2rem;
+            padding: 0.55rem 1.1rem;
             border-radius: 20px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             cursor: pointer;
             transition: all 0.2s ease;
             box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
@@ -122,6 +122,27 @@
         .btn-auth-nav:hover {
             background-color: var(--primary-dark);
             transform: translateY(-1px);
+        }
+
+        .btn-admin-access {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            border: none;
+            padding: 0.55rem 1.1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-admin-access:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);
         }
 
         .user-profile-badge {
@@ -183,14 +204,15 @@
             background: #fef3c7;
             color: #d97706;
             border: 1px solid #fde68a;
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: 20px;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 4px;
             cursor: pointer;
+            text-decoration: none;
         }
 
         /* ==========================================================================
@@ -252,7 +274,7 @@
         }
 
         /* ==========================================================================
-           4. PAINEL DE ESTATÍSTICAS (GLASSMORPHISM & HOVER)
+           4. PAINEL DE ESTATÍSTICAS
            ========================================================================== */
         .stats-container {
             display: grid;
@@ -305,7 +327,7 @@
             padding: 2.5rem;
             margin-bottom: 3.5rem;
             box-shadow: var(--shadow-lg);
-            border: 2px solid #fef08a;
+            border: 2px solid #f59e0b;
             position: relative;
         }
 
@@ -313,6 +335,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
             margin-bottom: 2rem;
             padding-bottom: 1rem;
             border-bottom: 2px dashed var(--border-color);
@@ -327,9 +351,74 @@
             font-weight: 800;
         }
 
+        .admin-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .menu-editor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .meal-editor-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .meal-editor-card h5 {
+            color: var(--accent);
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-success-sm {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-success-sm:hover {
+            background-color: #059669;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-sm {
+            background-color: #ffffff;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 0.65rem 1.25rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-sm:hover {
+            border-color: var(--text-main);
+            color: var(--text-main);
+        }
+
         .color-picker-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
             gap: 1rem;
             margin-top: 1rem;
         }
@@ -361,7 +450,10 @@
 
         .admin-table-container {
             overflow-x: auto;
-            margin-top: 1.5rem;
+            margin-top: 1rem;
+            background: #ffffff;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
         }
 
         .admin-table {
@@ -377,13 +469,13 @@
         }
 
         .admin-table th {
-            background-color: #f8fafc;
+            background-color: #f1f5f9;
             color: var(--primary-dark);
             font-weight: 700;
         }
 
         .admin-table tr:hover {
-            background-color: #f1f5f9;
+            background-color: #f8fafc;
         }
 
         .btn-danger-sm {
@@ -554,26 +646,32 @@
             .feedback-section {
                 padding: 1.75rem 1.25rem;
             }
+            .navbar {
+                padding: 0 1rem;
+            }
+            .nav-logo {
+                font-size: 1.05rem;
+            }
         }
 
         .form-group {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
         }
 
         label {
             display: block;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--primary-dark);
         }
 
         select, textarea, input[type="text"], input[type="email"], input[type="password"] {
             width: 100%;
-            padding: 0.85rem 1.1rem;
+            padding: 0.8rem 1rem;
             border: 1.5px solid var(--border-color);
             border-radius: var(--radius-sm);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             outline: none;
             transition: all 0.2s ease;
             background-color: #f8fafc;
@@ -655,13 +753,6 @@
             padding-top: 2.5rem;
         }
 
-        .feedback-filters {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 1.75rem;
-        }
-
         .feedback-item {
             background-color: #f8fafc;
             padding: 1.25rem 1.5rem;
@@ -682,6 +773,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
             margin-bottom: 0.4rem;
         }
 
@@ -713,7 +806,7 @@
         }
 
         /* ==========================================================================
-           9. MODAL DE LOGIN / CADASTRO
+           9. MODAL DE LOGIN / CADASTRO / ADMIN & TOAST
            ========================================================================== */
         .modal-overlay {
             display: none;
@@ -733,7 +826,7 @@
         .modal-card {
             background: #ffffff;
             width: 100%;
-            max-width: 440px;
+            max-width: 450px;
             border-radius: var(--radius-lg);
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
             overflow: hidden;
@@ -748,27 +841,30 @@
 
         .modal-close-btn {
             position: absolute;
-            top: 1rem;
-            right: 1.25rem;
+            top: 0.75rem;
+            right: 0.9rem;
             background: none;
             border: none;
             font-size: 1.5rem;
             cursor: pointer;
             color: var(--text-muted);
+            z-index: 10;
         }
 
         .auth-tabs {
             display: flex;
             background: #f1f5f9;
             border-bottom: 1px solid var(--border-color);
+            padding-right: 2.2rem;
         }
 
         .auth-tab-btn {
             flex: 1;
-            padding: 1rem;
+            padding: 1rem 0.5rem;
             border: none;
             background: none;
             font-weight: 700;
+            font-size: 0.88rem;
             color: var(--text-muted);
             cursor: pointer;
             transition: all 0.2s;
@@ -778,6 +874,11 @@
             background: #ffffff;
             color: var(--primary);
             border-bottom: 3px solid var(--primary);
+        }
+
+        .auth-tab-btn.admin-tab.active {
+            color: #d97706;
+            border-bottom-color: #d97706;
         }
 
         .auth-body {
@@ -809,6 +910,28 @@
             transform: scale(1.1);
         }
 
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--primary-dark);
+            color: white;
+            padding: 14px 22px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 3000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
         footer {
             text-align: center;
             padding: 3rem 1rem;
@@ -817,6 +940,17 @@
             font-size: 0.9rem;
             margin-top: 5rem;
             transition: background 0.4s ease;
+        }
+
+        .footer-admin-link {
+            display: inline-block;
+            margin-top: 0.75rem;
+            color: #fde68a;
+            font-size: 0.8rem;
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
         }
     </style>
 </head>
@@ -827,11 +961,9 @@
         <a href="#" class="nav-logo">
             <span>🥗</span> Escola Nutri
         </a>
-        <div class="nav-actions">
-            <!-- Renderizado dinamicamente via JS (Botão Login ou Badge do Aluno/Admin) -->
-            <div id="navUserSlot">
-                <button class="btn-auth-nav" onclick="openAuthModal('login')">Entrar / Cadastrar</button>
-            </div>
+        <div class="nav-actions" id="navUserSlot">
+            <button class="btn-auth-nav" onclick="openAuthModal('login')">Entrar / Cadastrar</button>
+            <button class="btn-admin-access" onclick="openAuthModal('admin')">🔐 Acesso Admin</button>
         </div>
     </nav>
 
@@ -864,206 +996,182 @@
             </div>
         </div>
 
-        <!-- PAINEL DE ADMINISTRAÇÃO (Apenas nenyork370@gmail.com) -->
+        <!-- PAINEL DE ADMINISTRAÇÃO (Acesso Total Exclusivo) -->
         <section class="admin-section" id="adminPanel">
             <div class="admin-header">
                 <div class="admin-title">
-                    <span>⚙️</span> Painel de Controle Admin
+                    <span>👑</span> Painel de Controle Total - Admin
                 </div>
-                <span class="category-tag" style="background:#fef3c7; color:#b45309;">Acesso Concedido: Admin Principal</span>
+                <span class="category-tag" style="background:#fef3c7; color:#b45309; font-weight:700;">Acesso Total Liberado</span>
             </div>
 
-            <!-- Customizador de Cores do Tema -->
-            <h4 style="color:var(--primary-dark); margin-bottom: 0.5rem;">🎨 Personalizar Cores do Site</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Altere a paleta de cores principal da plataforma em tempo real:</p>
-            
-            <div class="color-picker-grid">
-                <button class="color-option-btn" onclick="changeTheme('#2563eb', '#1e3a8a')">
-                    <span class="color-preview-circle" style="background: #2563eb;"></span> Azul Padrão
-                </button>
-                <button class="color-option-btn" onclick="changeTheme('#059669', '#064e3b')">
-                    <span class="color-preview-circle" style="background: #059669;"></span> Verde Esmeralda
-                </button>
-                <button class="color-option-btn" onclick="changeTheme('#7c3aed', '#4c1d95')">
-                    <span class="color-preview-circle" style="background: #7c3aed;"></span> Roxo Real
-                </button>
-                <button class="color-option-btn" onclick="changeTheme('#d97706', '#78350f')">
-                    <span class="color-preview-circle" style="background: #d97706;"></span> Âmbar / Ouro
-                </button>
-                <button class="color-option-btn" onclick="changeTheme('#db2777', '#831843')">
-                    <span class="color-preview-circle" style="background: #db2777;"></span> Rosa Magenta
-                </button>
+            <!-- 1. EDITOR DE CARDÁPIO DA SEMANA -->
+            <div class="admin-box">
+                <h4 style="color:var(--primary-dark); margin-bottom: 0.3rem;">🍽️ Editar Cardápio da Semana</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Selecione o dia da semana para alterar os pratos e etiquetas nutricionais em tempo real:</p>
+
+                <div class="form-group" style="max-width: 320px;">
+                    <label for="adminDaySelect">Dia da Semana:</label>
+                    <select id="adminDaySelect" onchange="loadDayIntoEditor()">
+                        <option value="segunda">Segunda-feira</option>
+                        <option value="terca">Terça-feira</option>
+                        <option value="quarta">Quarta-feira</option>
+                        <option value="quinta">Quinta-feira</option>
+                        <option value="sexta">Sexta-feira</option>
+                    </select>
+                </div>
+
+                <div class="menu-editor-grid">
+                    <!-- Almoço -->
+                    <div class="meal-editor-card">
+                        <h5>🍛 Almoço</h5>
+                        <div class="form-group">
+                            <label for="editAlmocoDesc">Descrição do Prato:</label>
+                            <textarea id="editAlmocoDesc" rows="3"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0.5rem;">
+                            <label for="editAlmocoTag">Etiqueta Nutricional:</label>
+                            <input type="text" id="editAlmocoTag" placeholder="Ex: Rico em Proteínas">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="editAlmocoType">Cor da Etiqueta:</label>
+                            <select id="editAlmocoType">
+                                <option value="protein">Vermelho (Proteínas / Ferro)</option>
+                                <option value="carb">Amarelo (Energético / Carboidrato)</option>
+                                <option value="vitamin">Verde (Vitaminas / Leve)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Lanche 16h20 -->
+                    <div class="meal-editor-card">
+                        <h5>🥪 Lanche das 16h20</h5>
+                        <div class="form-group">
+                            <label for="editLanche1Desc">Descrição do Lanche:</label>
+                            <textarea id="editLanche1Desc" rows="3"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0.5rem;">
+                            <label for="editLanche1Tag">Etiqueta Nutricional:</label>
+                            <input type="text" id="editLanche1Tag" placeholder="Ex: Energético">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="editLanche1Type">Cor da Etiqueta:</label>
+                            <select id="editLanche1Type">
+                                <option value="carb">Amarelo (Energético / Carboidrato)</option>
+                                <option value="protein">Vermelho (Proteínas / Ferro)</option>
+                                <option value="vitamin">Verde (Vitaminas / Leve)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Lanche 19h00 -->
+                    <div class="meal-editor-card">
+                        <h5>🍵 Lanche das 19h00</h5>
+                        <div class="form-group">
+                            <label for="editLanche2Desc">Descrição do Lanche:</label>
+                            <textarea id="editLanche2Desc" rows="3"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0.5rem;">
+                            <label for="editLanche2Tag">Etiqueta Nutricional:</label>
+                            <input type="text" id="editLanche2Tag" placeholder="Ex: Leve & Digestivo">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="editLanche2Type">Cor da Etiqueta:</label>
+                            <select id="editLanche2Type">
+                                <option value="vitamin">Verde (Vitaminas / Leve)</option>
+                                <option value="protein">Vermelho (Proteínas / Ferro)</option>
+                                <option value="carb">Amarelo (Energético / Carboidrato)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.25rem;">
+                    <button class="btn-success-sm" onclick="saveMenuChanges()">💾 Salvar Alterações do Dia</button>
+                    <button class="btn-outline-sm" onclick="resetDefaultMenu()">🔄 Restaurar Cardápio Padrão</button>
+                </div>
             </div>
 
-            <!-- Tabela de Alunos / Usuários Cadastrados -->
-            <h4 style="color:var(--primary-dark); margin-top: 2.5rem; margin-bottom: 0.5rem;">👥 Usuários Registrados no Sistema</h4>
-            <div class="admin-table-container">
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th>Avatar</th>
-                            <th>Nome</th>
-                            <th>E-mail</th>
-                            <th>Turma / Série</th>
-                            <th>Data Cadastro</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="adminUserTableBody">
-                        <!-- Injetado dinamicamente via JS -->
-                    </tbody>
-                </table>
+            <!-- 2. CUSTOMIZADOR DE CORES DO TEMA -->
+            <div class="admin-box">
+                <h4 style="color:var(--primary-dark); margin-bottom: 0.3rem;">🎨 Personalizar Cores do Site</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Altere a paleta de cores principal da plataforma em tempo real:</p>
+                
+                <div class="color-picker-grid">
+                    <button class="color-option-btn" onclick="changeTheme('#2563eb', '#1e3a8a')">
+                        <span class="color-preview-circle" style="background: #2563eb;"></span> Azul Padrão
+                    </button>
+                    <button class="color-option-btn" onclick="changeTheme('#059669', '#064e3b')">
+                        <span class="color-preview-circle" style="background: #059669;"></span> Verde Esmeralda
+                    </button>
+                    <button class="color-option-btn" onclick="changeTheme('#7c3aed', '#4c1d95')">
+                        <span class="color-preview-circle" style="background: #7c3aed;"></span> Roxo Real
+                    </button>
+                    <button class="color-option-btn" onclick="changeTheme('#d97706', '#78350f')">
+                        <span class="color-preview-circle" style="background: #d97706;"></span> Âmbar / Ouro
+                    </button>
+                    <button class="color-option-btn" onclick="changeTheme('#db2777', '#831843')">
+                        <span class="color-preview-circle" style="background: #db2777;"></span> Rosa Magenta
+                    </button>
+                </div>
             </div>
 
-            <!-- Gestão Geral de Dados -->
-            <h4 style="color:var(--primary-dark); margin-top: 2.5rem; margin-bottom: 0.5rem;">🛠️ Manutenção do Sistema</h4>
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
-                <button class="btn-danger-sm" style="padding: 0.6rem 1rem;" onclick="clearAllFeedbacks()">Esvaziar Todos os Feedbacks</button>
-                <button class="btn-danger-sm" style="padding: 0.6rem 1rem;" onclick="clearAllUsers()">Remover Todos Alunos (Exceto Admin)</button>
+            <!-- 3. TABELA DE ALUNOS / USUÁRIOS CADASTRADOS -->
+            <div class="admin-box">
+                <h4 style="color:var(--primary-dark); margin-bottom: 0.5rem;">👥 Alunos Registrados no Sistema</h4>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Avatar</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Turma / Série</th>
+                                <th>Data Cadastro</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUserTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Gestão Geral de Dados -->
+                <h4 style="color:var(--primary-dark); margin-top: 2rem; margin-bottom: 0.5rem;">🛠️ Manutenção Total do Sistema</h4>
+                <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.75rem;">Como administrador, você também pode excluir avaliações individuais diretamente no Mural abaixo.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn-danger-sm" style="padding: 0.6rem 1rem;" onclick="clearAllFeedbacks()">Esvaziar Todos os Feedbacks</button>
+                    <button class="btn-danger-sm" style="padding: 0.6rem 1rem;" onclick="clearAllUsers()">Remover Todos os Alunos</button>
+                </div>
             </div>
         </section>
 
         <!-- CARDÁPIO DA SEMANA -->
         <h2 class="section-title">Cardápio da Semana</h2>
-        
-        <div class="menu-grid">
-            <!-- Segunda -->
-            <div class="menu-card">
-                <div class="menu-header">Segunda-feira <span>📅</span></div>
-                <div class="menu-body">
-                    <div class="meal-item">
-                        <div class="meal-title">Almoço</div>
-                        <div class="meal-desc">Arroz integral, feijão preto, frango grelhado com legumes e suco de laranja.</div>
-                        <span class="tag-badge protein">Rico em Proteínas</span>
-                    </div>
-                    <hr class="divider">
-                    <div class="meal-item">
-                        <div class="meal-title">Lanche das 16h20</div>
-                        <div class="meal-desc">Vitamina de banana com aveia e biscoito integral.</div>
-                        <span class="tag-badge carb">Energético</span>
-                    </div>
-                    <hr class="divider">
-                    <div class="meal-item">
-                        <div class="meal-title">Lanche das 19h00</div>
-                        <div class="meal-desc">Pão integral com queijo branco e chá de camomila.</div>
-                        <span class="tag-badge vitamin">Leve & Digestivo</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Terça -->
-            <div class="menu-card">
-                <div class="menu-header">Terça-feira <span>📅</span></div>
-                <div class="menu-body">
-                    <div class="meal-item">
-                        <div class="meal-title">Almoço</div>
-                        <div class="meal-desc">Arroz, feijão, carne moída refogada com batata e salada verde.</div>
-                        <span class="tag-badge protein">Fonte de Ferro</span>
-                    </div>
-                    <hr class="divider">
-                    <div class="meal-item">
-                        <div class="meal-title">Lanche das 16h20</div>
-                        <div class="meal-desc">Salada de frutas frescas com aveia.</div>
-                        <span class="tag-badge vitamin">Vitaminas A & C</span>
-                    </div>
-                    <hr class="divider">
-                    <div class="meal-item">
-                        <div class="meal-title">Lanche das 19h00</div>
-                        <div class="meal-desc">Sopa caseira de legumes com torradas integrais.</div>
-                        <span class="tag-badge carb">Reconfortante</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quarta -->
-            <div class="menu-card">
-                <div class="menu-header">Quarta-feira <span>📅</span></div>
-                <div class="menu-body">
-                    <div class="meal-item">
-                        <div class="meal-title">Almoço</div>
-                        <div class="meal-desc">Macarrão à bolonhesa magra, purê de batatas e suco de maracujá.</div>
-                        <span class="tag-badge carb">Carboidratos Nutritivos</span>
-                    </div>
-                    <hr class="divider">
-                    <div class="meal-item">
-                        <div class="meal-title">Lanche das 16h20</div>
-                        <div class="meal-desc">Bolo de cenoura caseiro com cobertura leve de cacau.</div>
-                        <span class="tag-badge carb">Especial do Dia</span>
-                    </div>
-                    <hr class="divider">
-                    <div class="meal-item">
-                        <div class="meal-title">Lanche das 19h00</div>
-                        <div class="meal-desc">Sanduíche de frango desfiado com cenoura ralada.</div>
-                        <span class="tag-badge protein">Proteico</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quinta -->
-            <div class="menu-card">
-                <div class="menu-header">Quinta-feira <span>📅</span></div>
-                <div class="menu-body">
-                    <div class="meal-item">
-                        <div class="meal-title">Almoço</div>
-                        <div class="meal-desc">Arroz integral, feijão, iscas de peixe grelhado e brócolis ao alho.</div>
-                        <span class="tag-badge protein">Rico em Ômega-3</span>
-                    </div>
-                    <hr class="divider">
-                    <div class="meal-item">
-                        <div class="meal-title">Lanche das 16h20</div>
-                        <div class="meal-desc">Iogurte natural acompanhado de granola e mel.</div>
-                        <span class="tag-badge vitamin">Cálcio & Probióticos</span>
-                    </div>
-                    <hr class="divider">
-                    <div class="meal-item">
-                        <div class="meal-title">Lanche das 19h00</div>
-                        <div class="meal-desc">Cuscuz temperado com ovo mexido e suco de goiaba.</div>
-                        <span class="tag-badge carb">Energia Regional</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sexta -->
-            <div class="menu-card">
-                <div class="menu-header">Sexta-feira <span>🎉</span></div>
-                <div class="menu-body">
-                    <div class="meal-item">
-                        <div class="meal-title">Almoço</div>
-                        <div class="meal-desc">Feijoada leve (carnes magras), arroz branco, couve refogada e laranja.</div>
-                        <span class="tag-badge protein">Prato Tradicional</span>
-                    </div>
-                    <hr class="divider">
-                    <div class="meal-item">
-                        <div class="meal-title">Lanche das 16h20</div>
-                        <div class="meal-desc">Pão de queijo assado com suco de uva integral.</div>
-                        <span class="tag-badge carb">Favorito da Turma</span>
-                    </div>
-                    <hr class="divider">
-                    <div class="meal-item">
-                        <div class="meal-title">Lanche das 19h00</div>
-                        <div class="meal-desc">Crepioca recheada com queijo cottage e ervas.</div>
-                        <span class="tag-badge protein">Proteico & Leve</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div class="menu-grid" id="weeklyMenuGrid"></div>
 
         <!-- SEÇÃO DE FEEDBACK -->
         <section class="feedback-section">
-            <h2 class="section-title" style="margin-bottom: 0.5rem;">Central de Opiniões</h2>
-            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Envie seu feedback sobre as refeições do cardápio.</p>
-            
-            <form id="feedbackForm">
+            <h2 class="section-title">Avalie a Merenda Escolar</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">
+                Sua opinião ajuda nossa equipe de nutrição a melhorar cada vez mais a alimentação da escola.
+            </p>
+
+            <form id="feedbackForm" onsubmit="submitFeedback(event)">
                 <div class="form-grid">
                     <div class="form-group">
-                        <label for="studentName">Seu Nome / Apelido</label>
-                        <input type="text" id="studentName" placeholder="Ex: Lucas Gabriel">
+                        <label for="fbName">Seu Nome (ou Apelido):</label>
+                        <input type="text" id="fbName" placeholder="Ex: João Silva" required>
                     </div>
-
                     <div class="form-group">
-                        <label for="feedbackDay">Dia Referente</label>
-                        <select id="feedbackDay" required>
-                            <option value="">Selecione o dia</option>
+                        <label for="fbClass">Sua Turma / Série:</label>
+                        <input type="text" id="fbClass" placeholder="Ex: 2º Ano B" required>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fbDay">Dia da Refeição:</label>
+                        <select id="fbDay" required>
                             <option value="Segunda-feira">Segunda-feira</option>
                             <option value="Terça-feira">Terça-feira</option>
                             <option value="Quarta-feira">Quarta-feira</option>
@@ -1071,493 +1179,681 @@
                             <option value="Sexta-feira">Sexta-feira</option>
                         </select>
                     </div>
+                    <div class="form-group">
+                        <label for="fbMeal">Refeição Avaliada:</label>
+                        <select id="fbMeal" required>
+                            <option value="Almoço">Almoço</option>
+                            <option value="Lanche das 16h20">Lanche das 16h20</option>
+                            <option value="Lanche das 19h00">Lanche das 19h00</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="feedbackCategory">Categoria do Feedback</label>
-                    <select id="feedbackCategory" required>
-                        <option value="">Selecione a categoria</option>
-                        <option value="Sabor e Tempero">Sabor e Tempero</option>
-                        <option value="Temperatura">Temperatura da Comida</option>
-                        <option value="Porção">Tamanho da Porção</option>
-                        <option value="Variedade">Variedade do Cardápio</option>
-                        <option value="Elogio Geral">Elogio Geral</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>Sua Nota para a Refeição</label>
+                <div class="form-group" style="text-align: center;">
+                    <label>Nota para a Refeição:</label>
                     <div class="star-rating" id="starRating">
                         <span data-value="1">★</span>
                         <span data-value="2">★</span>
                         <span data-value="3">★</span>
                         <span data-value="4">★</span>
-                        <span data-value="5" class="active">★</span>
+                        <span data-value="5">★</span>
                     </div>
-                    <input type="hidden" id="selectedRating" value="5">
+                    <input type="hidden" id="fbRating" value="0" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="feedbackComment">Comentário ou Sugestão de Melhoria</label>
-                    <textarea id="feedbackComment" rows="4" placeholder="Conte mais detalhes sobre sua experiência..."></textarea>
+                    <label for="fbComment">Comentário ou Sugestão:</label>
+                    <textarea id="fbComment" rows="3" placeholder="O que você achou do sabor, temperatura e quantidade?" required></textarea>
                 </div>
 
-                <button type="submit" class="btn-submit">Enviar Feedback</button>
+                <button type="submit" class="btn-submit">Enviar Avaliação 🚀</button>
             </form>
 
+            <!-- Mural de Feedbacks -->
             <div class="feedback-list">
-                <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 1.25rem;">Feedbacks Recentes</h3>
-                
-                <div class="feedback-filters">
-                    <select id="filterDay" style="flex: 1;">
-                        <option value="todos">Filtrar por dia (Todos)</option>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                    <h3 style="color: var(--primary-dark); font-size: 1.35rem;">💬 Mural de Avaliações</h3>
+                    <select id="filterDay" onchange="renderFeedbacks()" style="width: auto; min-width: 180px;">
+                        <option value="TODOS">Todos os dias</option>
                         <option value="Segunda-feira">Segunda-feira</option>
                         <option value="Terça-feira">Terça-feira</option>
                         <option value="Quarta-feira">Quarta-feira</option>
                         <option value="Quinta-feira">Quinta-feira</option>
                         <option value="Sexta-feira">Sexta-feira</option>
                     </select>
-
-                    <select id="filterRating" style="flex: 1;">
-                        <option value="todas">Filtrar por Nota (Todas)</option>
-                        <option value="5">5 Estrelas</option>
-                        <option value="4">4 Estrelas</option>
-                        <option value="3">3 Estrelas</option>
-                        <option value="2">2 Estrelas</option>
-                        <option value="1">1 Estrela</option>
-                    </select>
                 </div>
-
-                <div id="feedbackContainer">
-                    <!-- Feedbacks injetados dinamicamente -->
-                </div>
+                <div id="feedbackContainer"></div>
             </div>
         </section>
     </div>
 
-    <!-- MODAL DE AUTENTICAÇÃO (LOGIN & CADASTRO) -->
+    <!-- MODAL DE LOGIN / CADASTRO / ACESSO ADMIN -->
     <div class="modal-overlay" id="authModal">
         <div class="modal-card">
             <button class="modal-close-btn" onclick="closeAuthModal()">&times;</button>
-            
             <div class="auth-tabs">
-                <button class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Entrar</button>
-                <button class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">Criar Conta</button>
+                <button class="auth-tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Entrar</button>
+                <button class="auth-tab-btn" id="tabRegister" onclick="switchAuthTab('register')">Cadastrar</button>
+                <button class="auth-tab-btn admin-tab" id="tabAdmin" onclick="switchAuthTab('admin')">👑 Admin</button>
             </div>
-
             <div class="auth-body">
-                <!-- FORMULÁRIO DE LOGIN -->
-                <form id="loginForm">
+                <!-- Form Login Aluno -->
+                <form id="loginForm" onsubmit="handleLogin(event)">
                     <div class="form-group">
-                        <label for="loginEmail">Seu E-mail</label>
-                        <input type="email" id="loginEmail" required placeholder="seuemail@escola.com">
+                        <label>E-mail:</label>
+                        <input type="text" id="loginEmail" placeholder="seuemail@escola.com" required>
                     </div>
                     <div class="form-group">
-                        <label for="loginPassword">Sua Senha</label>
-                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                        <label>Senha:</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
                     </div>
-                    <button type="submit" class="btn-submit" style="margin-top: 0.5rem;">Acessar Conta</button>
+                    <button type="submit" class="btn-submit">Acessar Conta</button>
                 </form>
 
-                <!-- FORMULÁRIO DE CADASTRO -->
-                <form id="registerForm" style="display: none;">
-                    <div class="form-group">
-                        <label>Escolha seu Avatar</label>
-                        <div class="avatar-selection-grid" id="avatarPicker">
-                            <div class="avatar-opt selected" data-avatar="🧑‍🎓">🧑‍🎓</div>
-                            <div class="avatar-opt" data-avatar="👩‍🎓">👩‍🎓</div>
-                            <div class="avatar-opt" data-avatar="🍎">🍎</div>
-                            <div class="avatar-opt" data-avatar="🥦">🥦</div>
-                            <div class="avatar-opt" data-avatar="🦊">🦊</div>
-                        </div>
+                <!-- Form Cadastro Aluno -->
+                <form id="registerForm" style="display: none;" onsubmit="handleRegister(event)">
+                    <label>Escolha seu Avatar:</label>
+                    <div class="avatar-selection-grid" id="avatarGrid">
+                        <div class="avatar-opt selected" data-avatar="🧑‍🎓">🧑‍🎓</div>
+                        <div class="avatar-opt" data-avatar="👩‍🎓">👩‍🎓</div>
+                        <div class="avatar-opt" data-avatar="🦁">🦁</div>
+                        <div class="avatar-opt" data-avatar="🦊">🦊</div>
+                        <div class="avatar-opt" data-avatar="🐼">🐼</div>
                     </div>
                     <div class="form-group">
-                        <label for="regName">Nome Completo</label>
-                        <input type="text" id="regName" required placeholder="Ex: Maria Eduarda">
+                        <label>Nome Completo:</label>
+                        <input type="text" id="regName" placeholder="Ex: Maria Oliveira" required>
                     </div>
                     <div class="form-group">
-                        <label for="regClass">Turma / Série</label>
-                        <input type="text" id="regClass" required placeholder="Ex: 9º Ano A">
+                        <label>Turma / Série:</label>
+                        <input type="text" id="regClass" placeholder="Ex: 3º Ano A" required>
                     </div>
                     <div class="form-group">
-                        <label for="regEmail">Endereço de E-mail</label>
-                        <input type="email" id="regEmail" required placeholder="aluno@escola.com">
+                        <label>E-mail:</label>
+                        <input type="email" id="regEmail" placeholder="seuemail@escola.com" required>
                     </div>
                     <div class="form-group">
-                        <label for="regPassword">Crie uma Senha</label>
-                        <input type="password" id="regPassword" required placeholder="••••••••">
+                        <label>Senha:</label>
+                        <input type="password" id="regPassword" placeholder="Crie uma senha" required>
                     </div>
-                    <button type="submit" class="btn-submit">Finalizar Cadastro</button>
+                    <button type="submit" class="btn-submit">Criar Minha Conta</button>
+                </form>
+
+                <!-- Form Acesso Exclusivo Admin -->
+                <form id="adminLoginForm" style="display: none;" onsubmit="handleAdminLogin(event)">
+                    <div style="background:#fef3c7; border:1px solid #fde68a; color:#92400e; padding:0.75rem; border-radius:8px; font-size:0.82rem; margin-bottom:1.25rem;">
+                        🔐 <strong>Área Restrita:</strong> Acesso total ao sistema apenas para o Administrador autorizado.
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail do Administrador:</label>
+                        <input type="text" id="adminEmailInput" value="nenyok370@gmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Senha de Acesso Total:</label>
+                        <input type="password" id="adminPassInput" placeholder="Digite a senha do Admin" required>
+                    </div>
+                    <button type="submit" class="btn-submit" style="background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);">
+                        Liberar Acesso Total 👑
+                    </button>
                 </form>
             </div>
         </div>
     </div>
 
+    <!-- NOTIFICAÇÃO TOAST -->
+    <div class="toast" id="toastMessage"></div>
+
     <footer>
-        <p>&copy; 2026 Sistema de Gestão Nutricional Escolar. Todos os direitos reservados.</p>
+        <p>© 2026 Escola Nutri - Programa de Alimentação Escolar Saudável.</p>
+        <button class="footer-admin-link" onclick="openAuthModal('admin')">🔐 Painel Administrativo</button>
     </footer>
 
     <script>
-        // CONFIGURAÇÕES GERAIS E ESTADO
-        const ADMIN_EMAIL = "nenyork370@gmail.com";
+        /* ==========================================================================
+           CREDENCIAIS EXCLUSIVAS DO ADMINISTRADOR
+           ========================================================================== */
+        const ADMIN_EMAILS = ["nenyok370@gmail", "nenyok370@gmail.com"];
         const ADMIN_PASS = "Maykon007";
 
-        let selectedAvatar = '🧑‍🎓';
-        let currentRating = 5;
+        function checkIsAdmin(user) {
+            if (!user || !user.email) return false;
+            return user.isAdmin === true && ADMIN_EMAILS.includes(user.email.toLowerCase());
+        }
 
-        // ELEMENTOS DO DOM
-        const stars = document.querySelectorAll('#starRating span');
-        const selectedRatingInput = document.getElementById('selectedRating');
-        const totalFeedbacksEl = document.getElementById('totalFeedbacks');
-        const avgRatingEl = document.getElementById('avgRating');
-        const totalUsersCountEl = document.getElementById('totalUsersCount');
-        const filterDaySelect = document.getElementById('filterDay');
-        const filterRatingSelect = document.getElementById('filterRating');
+        /* ==========================================================================
+           DADOS PADRÃO E ARMAZENAMENTO LOCAL
+           ========================================================================== */
+        const DEFAULT_MENU = {
+            segunda: {
+                nome: "Segunda-feira",
+                almoco: { desc: "Arroz integral, feijão preto, frango grelhado com legumes e suco de laranja.", tag: "Rico em Proteínas", type: "protein" },
+                lanche1: { desc: "Vitamina de banana com aveia e biscoito integral.", tag: "Energético", type: "carb" },
+                lanche2: { desc: "Pão integral com queijo branco e chá de camomila.", tag: "Leve & Digestivo", type: "vitamin" }
+            },
+            terca: {
+                nome: "Terça-feira",
+                almoco: { desc: "Arroz, feijão, carne moída refogada com batata e salada verde.", tag: "Fonte de Ferro", type: "protein" },
+                lanche1: { desc: "Salada de frutas frescas com aveia.", tag: "Vitaminas A & C", type: "vitamin" },
+                lanche2: { desc: "Sopa caseira de legumes com torradas integrais.", tag: "Reconfortante", type: "carb" }
+            },
+            quarta: {
+                nome: "Quarta-feira",
+                almoco: { desc: "Macarrão integral ao sugo com almôndegas assadas e brócolis no vapor.", tag: "Energético", type: "carb" },
+                lanche1: { desc: "Iogurte natural com mel e granola.", tag: "Cálcio & Fibras", type: "vitamin" },
+                lanche2: { desc: "Bolo caseiro de cenoura (sem cobertura) e suco de maracujá.", tag: "Natural", type: "vitamin" }
+            },
+            quinta: {
+                nome: "Quinta-feira",
+                almoco: { desc: "Arroz, feijão carioca, filé de peixe assado com purê de abóbora.", tag: "Ômega 3", type: "protein" },
+                lanche1: { desc: "Sanduíche natural de frango desfiado com cenoura ralada.", tag: "Rico em Proteínas", type: "protein" },
+                lanche2: { desc: "Mingau de aveia com canela.", tag: "Fibras", type: "carb" }
+            },
+            sexta: {
+                nome: "Sexta-feira",
+                almoco: { desc: "Risoto de frango com milho, ervilha e salada de tomate com rúcula.", tag: "Refeição Completa", type: "protein" },
+                lanche1: { desc: "Suco natural de melancia e pão de queijo assado.", tag: "Hidratante", type: "carb" },
+                lanche2: { desc: "Fruta da estação (maçã ou pera) e biscoito água e sal.", tag: "Leve & Digestivo", type: "vitamin" }
+            }
+        };
 
-        // INICIALIZAÇÃO
-        document.addEventListener('DOMContentLoaded', () => {
-            loadFeedbacks();
-            updateUsersCount();
-            checkUserSession();
-            setupAvatarPicker();
+        let weeklyMenu = JSON.parse(localStorage.getItem('escola_menu')) || JSON.parse(JSON.stringify(DEFAULT_MENU));
+        let users = JSON.parse(localStorage.getItem('escola_users')) || [];
+        let feedbacks = JSON.parse(localStorage.getItem('escola_feedbacks')) || [
+            {
+                id: 1,
+                name: "Lucas Mendes",
+                userClass: "2º Ano A",
+                avatar: "🧑‍🎓",
+                day: "Segunda-feira",
+                meal: "Almoço",
+                rating: 5,
+                comment: "O frango grelhado estava muito bem temperado e o suco natural bem gelado!",
+                date: "12/11/2026"
+            }
+        ];
+        let currentUser = JSON.parse(localStorage.getItem('escola_current_user')) || null;
+        let selectedAvatar = "🧑‍🎓";
+
+        /* ==========================================================================
+           INICIALIZAÇÃO DA PÁGINA
+           ========================================================================== */
+        document.addEventListener("DOMContentLoaded", () => {
+            applySavedTheme();
+            renderMenu();
+            updateAuthUI();
+            renderFeedbacks();
+            updateStats();
+            setupStarRating();
+            setupAvatarSelector();
         });
 
-        // 1. GERENCIAMENTO DE TEMA (ADMIN)
-        function changeTheme(primary, dark) {
-            document.documentElement.style.setProperty('--primary', primary);
-            document.documentElement.style.setProperty('--primary-dark', dark);
-            localStorage.setItem('admin_theme', JSON.stringify({ primary, dark }));
+        function showToast(msg) {
+            const toast = document.getElementById("toastMessage");
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 3200);
         }
 
-        // Carregar tema salvo
-        const savedTheme = JSON.parse(localStorage.getItem('admin_theme'));
-        if (savedTheme) {
-            changeTheme(savedTheme.primary, savedTheme.dark);
+        /* ==========================================================================
+           RENDERIZAÇÃO E EDIÇÃO DO CARDÁPIO (ADMIN)
+           ========================================================================== */
+        function renderMenu() {
+            const grid = document.getElementById("weeklyMenuGrid");
+            grid.innerHTML = "";
+
+            Object.keys(weeklyMenu).forEach(dayKey => {
+                const day = weeklyMenu[dayKey];
+                const card = document.createElement("div");
+                card.className = "menu-card";
+                card.innerHTML = `
+                    <div class="menu-header">${day.nome} <span>📅</span></div>
+                    <div class="menu-body">
+                        <div class="meal-item">
+                            <div class="meal-title">Almoço</div>
+                            <div class="meal-desc">${escapeHTML(day.almoco.desc)}</div>
+                            <span class="tag-badge ${day.almoco.type}">${escapeHTML(day.almoco.tag)}</span>
+                        </div>
+                        <hr class="divider">
+                        <div class="meal-item">
+                            <div class="meal-title">Lanche das 16h20</div>
+                            <div class="meal-desc">${escapeHTML(day.lanche1.desc)}</div>
+                            <span class="tag-badge ${day.lanche1.type}">${escapeHTML(day.lanche1.tag)}</span>
+                        </div>
+                        <hr class="divider">
+                        <div class="meal-item">
+                            <div class="meal-title">Lanche das 19h00</div>
+                            <div class="meal-desc">${escapeHTML(day.lanche2.desc)}</div>
+                            <span class="tag-badge ${day.lanche2.type}">${escapeHTML(day.lanche2.tag)}</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
         }
 
-        // 2. MODAL & AUTENTICAÇÃO
-        function openAuthModal(tab = 'login') {
-            document.getElementById('authModal').style.display = 'flex';
+        function loadDayIntoEditor() {
+            const dayKey = document.getElementById("adminDaySelect").value;
+            const dayData = weeklyMenu[dayKey];
+            if (!dayData) return;
+
+            document.getElementById("editAlmocoDesc").value = dayData.almoco.desc;
+            document.getElementById("editAlmocoTag").value = dayData.almoco.tag;
+            document.getElementById("editAlmocoType").value = dayData.almoco.type;
+
+            document.getElementById("editLanche1Desc").value = dayData.lanche1.desc;
+            document.getElementById("editLanche1Tag").value = dayData.lanche1.tag;
+            document.getElementById("editLanche1Type").value = dayData.lanche1.type;
+
+            document.getElementById("editLanche2Desc").value = dayData.lanche2.desc;
+            document.getElementById("editLanche2Tag").value = dayData.lanche2.tag;
+            document.getElementById("editLanche2Type").value = dayData.lanche2.type;
+        }
+
+        function saveMenuChanges() {
+            if (!checkIsAdmin(currentUser)) return;
+
+            const dayKey = document.getElementById("adminDaySelect").value;
+            
+            weeklyMenu[dayKey].almoco = {
+                desc: document.getElementById("editAlmocoDesc").value.trim() || "Não informado",
+                tag: document.getElementById("editAlmocoTag").value.trim() || "Nutritivo",
+                type: document.getElementById("editAlmocoType").value
+            };
+
+            weeklyMenu[dayKey].lanche1 = {
+                desc: document.getElementById("editLanche1Desc").value.trim() || "Não informado",
+                tag: document.getElementById("editLanche1Tag").value.trim() || "Lanche",
+                type: document.getElementById("editLanche1Type").value
+            };
+
+            weeklyMenu[dayKey].lanche2 = {
+                desc: document.getElementById("editLanche2Desc").value.trim() || "Não informado",
+                tag: document.getElementById("editLanche2Tag").value.trim() || "Leve",
+                type: document.getElementById("editLanche2Type").value
+            };
+
+            localStorage.setItem('escola_menu', JSON.stringify(weeklyMenu));
+            renderMenu();
+            showToast(`Cardápio de ${weeklyMenu[dayKey].nome} atualizado com sucesso!`);
+        }
+
+        function resetDefaultMenu() {
+            if (!checkIsAdmin(currentUser)) return;
+            if (!confirm("Deseja restaurar todo o cardápio semanal para o padrão original?")) return;
+            weeklyMenu = JSON.parse(JSON.stringify(DEFAULT_MENU));
+            localStorage.setItem('escola_menu', JSON.stringify(weeklyMenu));
+            loadDayIntoEditor();
+            renderMenu();
+            showToast("Cardápio padrão restaurado!");
+        }
+
+        /* ==========================================================================
+           AUTENTICAÇÃO & CONTROLE DE ACESSO EXCLUSIVO ADMIN
+           ========================================================================== */
+        function openAuthModal(tab) {
+            document.getElementById("authModal").style.display = "flex";
             switchAuthTab(tab);
         }
 
         function closeAuthModal() {
-            document.getElementById('authModal').style.display = 'none';
+            document.getElementById("authModal").style.display = "none";
         }
 
         function switchAuthTab(tab) {
-            const loginForm = document.getElementById('loginForm');
-            const regForm = document.getElementById('registerForm');
-            const tabLoginBtn = document.getElementById('tabLoginBtn');
-            const tabRegBtn = document.getElementById('tabRegisterBtn');
+            document.getElementById("loginForm").style.display = tab === 'login' ? "block" : "none";
+            document.getElementById("registerForm").style.display = tab === 'register' ? "block" : "none";
+            document.getElementById("adminLoginForm").style.display = tab === 'admin' ? "block" : "none";
 
-            if (tab === 'login') {
-                loginForm.style.display = 'block';
-                regForm.style.display = 'none';
-                tabLoginBtn.classList.add('active');
-                tabRegBtn.classList.remove('active');
-            } else {
-                loginForm.style.display = 'none';
-                regForm.style.display = 'block';
-                tabRegBtn.classList.add('active');
-                tabLoginBtn.classList.remove('active');
-            }
+            document.getElementById("tabLogin").classList.toggle("active", tab === 'login');
+            document.getElementById("tabRegister").classList.toggle("active", tab === 'register');
+            document.getElementById("tabAdmin").classList.toggle("active", tab === 'admin');
         }
 
-        function setupAvatarPicker() {
-            const opts = document.querySelectorAll('.avatar-opt');
-            opts.forEach(opt => {
-                opt.addEventListener('click', () => {
-                    opts.forEach(o => o.classList.remove('selected'));
-                    opt.classList.add('selected');
-                    selectedAvatar = opt.getAttribute('data-avatar');
+        function setupAvatarSelector() {
+            document.querySelectorAll(".avatar-opt").forEach(opt => {
+                opt.addEventListener("click", () => {
+                    document.querySelectorAll(".avatar-opt").forEach(o => o.classList.remove("selected"));
+                    opt.classList.add("selected");
+                    selectedAvatar = opt.dataset.avatar;
                 });
             });
         }
 
-        // 3. REGISTRO E LOGIN DE USUÁRIOS
-        document.getElementById('registerForm').addEventListener('submit', (e) => {
+        function handleRegister(e) {
             e.preventDefault();
-            const name = document.getElementById('regName').value.trim();
-            const userClass = document.getElementById('regClass').value.trim();
-            const email = document.getElementById('regEmail').value.trim().toLowerCase();
-            const password = document.getElementById('regPassword').value;
+            const name = document.getElementById("regName").value.trim();
+            const userClass = document.getElementById("regClass").value.trim();
+            const email = document.getElementById("regEmail").value.trim().toLowerCase();
+            const password = document.getElementById("regPassword").value;
 
-            let users = JSON.parse(localStorage.getItem('school_users')) || [];
+            if (ADMIN_EMAILS.includes(email)) {
+                showToast("Este e-mail é exclusivo do Administrador! Use a aba '👑 Admin'.");
+                return;
+            }
 
-            if (users.find(u => u.email === email)) {
-                alert('Este e-mail já está cadastrado no sistema!');
+            if (users.some(u => u.email === email)) {
+                showToast("Este e-mail já está cadastrado!");
                 return;
             }
 
             const newUser = {
+                id: Date.now(),
                 name,
-                class: userClass,
+                userClass,
                 email,
                 password,
                 avatar: selectedAvatar,
-                date: new Date().toLocaleDateString('pt-BR')
+                isAdmin: false,
+                createdAt: new Date().toLocaleDateString('pt-BR')
             };
 
             users.push(newUser);
-            localStorage.setItem('school_users', JSON.stringify(users));
-            localStorage.setItem('active_user', JSON.stringify(newUser));
+            localStorage.setItem('escola_users', JSON.stringify(users));
+            currentUser = newUser;
+            localStorage.setItem('escola_current_user', JSON.stringify(currentUser));
 
-            alert(`Conta criada com sucesso! Bem-vindo(a), ${name}.`);
             closeAuthModal();
-            checkUserSession();
-            updateUsersCount();
-        });
+            updateAuthUI();
+            renderFeedbacks();
+            updateStats();
+            showToast(`Bem-vindo(a), ${name}!`);
+        }
 
-        document.getElementById('loginForm').addEventListener('submit', (e) => {
+        function activateAdminSession(email) {
+            currentUser = {
+                id: "admin-master",
+                name: "Maykon (Admin)",
+                userClass: "Administração Geral",
+                email: email,
+                avatar: "👑",
+                isAdmin: true
+            };
+            localStorage.setItem('escola_current_user', JSON.stringify(currentUser));
+            closeAuthModal();
+            updateAuthUI();
+            renderFeedbacks();
+            showToast("Acesso Total de Administrador concedido! 👑");
+
+            const panel = document.getElementById("adminPanel");
+            if (panel) {
+                panel.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        function handleAdminLogin(e) {
             e.preventDefault();
-            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-            const password = document.getElementById('loginPassword').value;
+            const email = document.getElementById("adminEmailInput").value.trim().toLowerCase();
+            const password = document.getElementById("adminPassInput").value;
 
-            // Verificar Login Admin
-            if (email === ADMIN_EMAIL.toLowerCase() && password === ADMIN_PASS) {
-                const adminUser = {
-                    name: "Admin Principal",
-                    email: ADMIN_EMAIL,
-                    class: "Gestão / Nutrição",
-                    avatar: "⚙️",
-                    isAdmin: true
-                };
-                localStorage.setItem('active_user', JSON.stringify(adminUser));
-                alert('Acesso concedido ao Painel do Administrador!');
-                closeAuthModal();
-                checkUserSession();
+            if (ADMIN_EMAILS.includes(email) && password === ADMIN_PASS) {
+                document.getElementById("adminPassInput").value = "";
+                activateAdminSession(email);
+            } else {
+                showToast("❌ E-mail ou senha de Administrador incorretos!");
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+            const password = document.getElementById("loginPassword").value;
+
+            if (ADMIN_EMAILS.includes(email)) {
+                if (password === ADMIN_PASS) {
+                    activateAdminSession(email);
+                } else {
+                    showToast("❌ Senha do Administrador incorreta!");
+                }
                 return;
             }
 
-            // Verificar Login Normal
-            let users = JSON.parse(localStorage.getItem('school_users')) || [];
-            const found = users.find(u => u.email === email && u.password === password);
-
-            if (found) {
-                localStorage.setItem('active_user', JSON.stringify(found));
-                alert(`Login realizado com sucesso! Olá, ${found.name}.`);
-                closeAuthModal();
-                checkUserSession();
-            } else {
-                alert('E-mail ou senha incorretos.');
+            const foundUser = users.find(u => u.email === email && u.password === password);
+            if (!foundUser) {
+                showToast("E-mail ou senha incorretos!");
+                return;
             }
-        });
+
+            currentUser = { ...foundUser, isAdmin: false };
+            localStorage.setItem('escola_current_user', JSON.stringify(currentUser));
+            closeAuthModal();
+            updateAuthUI();
+            renderFeedbacks();
+            showToast(`Login realizado! Olá, ${currentUser.name}.`);
+        }
 
         function logout() {
-            localStorage.removeItem('active_user');
-            checkUserSession();
-            alert('Você saiu da sua conta.');
+            currentUser = null;
+            localStorage.removeItem('escola_current_user');
+            updateAuthUI();
+            renderFeedbacks();
+            showToast("Você saiu da sua conta.");
         }
 
-        function checkUserSession() {
-            const activeUser = JSON.parse(localStorage.getItem('active_user'));
-            const slot = document.getElementById('navUserSlot');
-            const adminPanel = document.getElementById('adminPanel');
+        function updateAuthUI() {
+            const navSlot = document.getElementById("navUserSlot");
+            const adminPanel = document.getElementById("adminPanel");
 
-            if (activeUser) {
-                // Preencher dados no formulário de feedback
-                document.getElementById('studentName').value = `${activeUser.name} (${activeUser.class})`;
-
-                // Atualizar Navbar
-                if (activeUser.isAdmin) {
-                    slot.innerHTML = `
-                        <div class="user-profile-badge">
-                            <div class="user-avatar-circle">⚙️</div>
-                            <div class="user-info-text">
-                                <span class="user-name-display">Admin Principal</span>
-                                <span class="user-class-display">Gestão</span>
-                            </div>
-                            <button class="btn-logout" onclick="logout()">Sair</button>
+            if (currentUser) {
+                const isAdmin = checkIsAdmin(currentUser);
+                
+                navSlot.innerHTML = `
+                    ${isAdmin ? `<a href="#adminPanel" class="admin-badge-nav">👑 Painel Admin</a>` : ''}
+                    <div class="user-profile-badge">
+                        <div class="user-avatar-circle">${currentUser.avatar}</div>
+                        <div class="user-info-text">
+                            <span class="user-name-display">${escapeHTML(currentUser.name)}</span>
+                            <span class="user-class-display">${escapeHTML(currentUser.userClass)}</span>
                         </div>
-                    `;
-                    adminPanel.style.display = 'block';
-                    loadAdminUserData();
+                        <button class="btn-logout" onclick="logout()">Sair</button>
+                    </div>
+                `;
+
+                document.getElementById("fbName").value = currentUser.name;
+                document.getElementById("fbClass").value = currentUser.userClass;
+
+                if (isAdmin) {
+                    adminPanel.style.display = "block";
+                    loadDayIntoEditor();
+                    renderAdminUsersTable();
                 } else {
-                    slot.innerHTML = `
-                        <div class="user-profile-badge">
-                            <div class="user-avatar-circle">${activeUser.avatar || '🧑‍🎓'}</div>
-                            <div class="user-info-text">
-                                <span class="user-name-display">${activeUser.name}</span>
-                                <span class="user-class-display">${activeUser.class}</span>
-                            </div>
-                            <button class="btn-logout" onclick="logout()">Sair</button>
-                        </div>
-                    `;
-                    adminPanel.style.display = 'none';
+                    adminPanel.style.display = "none";
                 }
             } else {
-                document.getElementById('studentName').value = '';
-                slot.innerHTML = `<button class="btn-auth-nav" onclick="openAuthModal('login')">Entrar / Cadastrar</button>`;
-                adminPanel.style.display = 'none';
+                navSlot.innerHTML = `
+                    <button class="btn-auth-nav" onclick="openAuthModal('login')">Entrar / Cadastrar</button>
+                    <button class="btn-admin-access" onclick="openAuthModal('admin')">🔐 Acesso Admin</button>
+                `;
+                adminPanel.style.display = "none";
             }
         }
 
-        function updateUsersCount() {
-            const users = JSON.parse(localStorage.getItem('school_users')) || [];
-            totalUsersCountEl.textContent = users.length;
+        /* ==========================================================================
+           FUNÇÕES DO PAINEL ADMIN (TEMAS, USUÁRIOS E MODERAÇÃO)
+           ========================================================================== */
+        function changeTheme(primary, dark) {
+            if (!checkIsAdmin(currentUser)) return;
+            document.documentElement.style.setProperty('--primary', primary);
+            document.documentElement.style.setProperty('--primary-dark', dark);
+            localStorage.setItem('escola_theme', JSON.stringify({ primary, dark }));
+            showToast("Tema de cores atualizado!");
         }
 
-        // 4. PAINEL ADMIN - DADOS E MANUTENÇÃO
-        function loadAdminUserData() {
-            const users = JSON.parse(localStorage.getItem('school_users')) || [];
-            const tbody = document.getElementById('adminUserTableBody');
+        function applySavedTheme() {
+            const saved = JSON.parse(localStorage.getItem('escola_theme'));
+            if (saved) {
+                document.documentElement.style.setProperty('--primary', saved.primary);
+                document.documentElement.style.setProperty('--primary-dark', saved.dark);
+            }
+        }
 
+        function renderAdminUsersTable() {
+            const tbody = document.getElementById("adminUserTableBody");
             if (users.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color: var(--text-muted);">Nenhum aluno cadastrado no momento.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Nenhum aluno cadastrado ainda.</td></tr>`;
                 return;
             }
 
-            let html = '';
-            users.forEach((u, index) => {
-                html += `
-                    <tr>
-                        <td><span style="font-size:1.3rem;">${u.avatar || '🧑‍🎓'}</span></td>
-                        <td><strong>${escapeHTML(u.name)}</strong></td>
-                        <td>${escapeHTML(u.email)}</td>
-                        <td>${escapeHTML(u.class)}</td>
-                        <td>${u.date || '—'}</td>
-                        <td>
-                            <button class="btn-danger-sm" onclick="removeUserByAdmin(${index})">Excluir</button>
-                        </td>
-                    </tr>
-                `;
-            });
-            tbody.innerHTML = html;
+            tbody.innerHTML = users.map(u => `
+                <tr>
+                    <td style="font-size:1.3rem;">${u.avatar}</td>
+                    <td><strong>${escapeHTML(u.name)}</strong></td>
+                    <td>${escapeHTML(u.email)}</td>
+                    <td>${escapeHTML(u.userClass)}</td>
+                    <td>${u.createdAt}</td>
+                    <td>
+                        <button class="btn-danger-sm" onclick="deleteUser(${u.id})">Remover</button>
+                    </td>
+                </tr>
+            `).join('');
         }
 
-        function removeUserByAdmin(index) {
-            if (confirm('Deseja realmente remover este usuário do sistema?')) {
-                let users = JSON.parse(localStorage.getItem('school_users')) || [];
-                users.splice(index, 1);
-                localStorage.setItem('school_users', JSON.stringify(users));
-                loadAdminUserData();
-                updateUsersCount();
-            }
+        function deleteUser(id) {
+            if (!checkIsAdmin(currentUser)) return;
+            if (!confirm("Remover este aluno do sistema?")) return;
+            users = users.filter(u => u.id !== id);
+            localStorage.setItem('escola_users', JSON.stringify(users));
+            renderAdminUsersTable();
+            updateStats();
+            showToast("Aluno removido.");
+        }
+
+        function deleteFeedback(id) {
+            if (!checkIsAdmin(currentUser)) return;
+            if (!confirm("Excluir esta avaliação do mural?")) return;
+            feedbacks = feedbacks.filter(f => f.id !== id);
+            localStorage.setItem('escola_feedbacks', JSON.stringify(feedbacks));
+            renderFeedbacks();
+            updateStats();
+            showToast("Avaliação excluída pelo Administrador.");
         }
 
         function clearAllFeedbacks() {
-            if (confirm('Atenção: Todos os feedbacks cadastrados serão excluídos permanentemente. Confirmar?')) {
-                localStorage.removeItem('school_feedbacks_v4');
-                loadFeedbacks();
-            }
+            if (!checkIsAdmin(currentUser)) return;
+            if (!confirm("Tem certeza que deseja apagar TODOS os feedbacks?")) return;
+            feedbacks = [];
+            localStorage.setItem('escola_feedbacks', JSON.stringify(feedbacks));
+            renderFeedbacks();
+            updateStats();
+            showToast("Todos os feedbacks foram apagados.");
         }
 
         function clearAllUsers() {
-            if (confirm('Atenção: Todos os alunos cadastrados serão excluídos. Confirmar?')) {
-                localStorage.removeItem('school_users');
-                loadAdminUserData();
-                updateUsersCount();
-            }
+            if (!checkIsAdmin(currentUser)) return;
+            if (!confirm("Remover todos os alunos cadastrados?")) return;
+            users = [];
+            localStorage.setItem('escola_users', JSON.stringify(users));
+            renderAdminUsersTable();
+            updateStats();
+            showToast("Lista de alunos limpa.");
         }
 
-        // 5. SISTEMA DE ESTRELAS E FEEDBACK
-        stars.forEach((star) => {
-            star.addEventListener('click', () => {
-                currentRating = parseInt(star.getAttribute('data-value'));
-                selectedRatingInput.value = currentRating;
-                updateStarsUI(currentRating);
-            });
-        });
+        /* ==========================================================================
+           SISTEMA DE FEEDBACK & ESTATÍSTICAS
+           ========================================================================== */
+        function setupStarRating() {
+            const stars = document.querySelectorAll("#starRating span");
+            const ratingInput = document.getElementById("fbRating");
 
-        function updateStarsUI(rating) {
-            stars.forEach((s) => {
-                const val = parseInt(s.getAttribute('data-value'));
-                if (val <= rating) {
-                    s.classList.add('active');
-                } else {
-                    s.classList.remove('active');
-                }
+            stars.forEach(star => {
+                star.addEventListener("click", () => {
+                    const val = parseInt(star.dataset.value);
+                    ratingInput.value = val;
+                    stars.forEach(s => {
+                        s.classList.toggle("active", parseInt(s.dataset.value) <= val);
+                    });
+                });
             });
         }
 
-        function escapeHTML(str) {
-            return str.replace(/[&<>'"]/g, 
-                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
-            );
-        }
-
-        function loadFeedbacks() {
-            const feedbacks = JSON.parse(localStorage.getItem('school_feedbacks_v4')) || [];
-            const dayFilter = filterDaySelect.value;
-            const ratingFilter = filterRatingSelect.value;
-            
-            totalFeedbacksEl.textContent = feedbacks.length;
-            if (feedbacks.length > 0) {
-                const sum = feedbacks.reduce((acc, curr) => acc + curr.rating, 0);
-                avgRatingEl.textContent = (sum / feedbacks.length).toFixed(1) + ' ★';
-            } else {
-                avgRatingEl.textContent = '0.0 ★';
-            }
-
-            let filtered = feedbacks.filter(item => {
-                const matchDay = dayFilter === 'todos' || item.day === dayFilter;
-                const matchRating = ratingFilter === 'todas' || item.rating === parseInt(ratingFilter);
-                return matchDay && matchRating;
-            });
-
-            const container = document.getElementById('feedbackContainer');
-            
-            if (filtered.length === 0) {
-                container.innerHTML = '<p style="color: var(--text-muted); text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">Nenhum feedback encontrado para os filtros selecionados.</p>';
+        function submitFeedback(e) {
+            e.preventDefault();
+            const rating = parseInt(document.getElementById("fbRating").value);
+            if (rating === 0) {
+                showToast("Por favor, selecione de 1 a 5 estrelas!");
                 return;
             }
 
-            let html = '';
-            filtered.slice().reverse().forEach(item => {
-                const starStr = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
-                html += `
-                    <div class="feedback-item">
-                        <div class="feedback-item-header">
-                            <div class="feedback-author-info">
-                                <span style="font-size: 1.2rem;">${item.avatar || '🧑‍🎓'}</span>
-                                <h4>${escapeHTML(item.name)}</h4>
-                            </div>
-                            <span style="color: #f59e0b; font-weight: bold;">${starStr}</span>
-                        </div>
-                        <div class="feedback-meta">
-                            <strong>${escapeHTML(item.day)}</strong> — 
-                            <span class="category-tag">${escapeHTML(item.category)}</span>
-                        </div>
-                        <p style="font-size: 0.95rem; color: var(--text-main);">${escapeHTML(item.comment || 'Sem comentário adicional.')}</p>
-                    </div>
-                `;
-            });
-            container.innerHTML = html;
+            const newFb = {
+                id: Date.now(),
+                name: document.getElementById("fbName").value.trim(),
+                userClass: document.getElementById("fbClass").value.trim(),
+                avatar: currentUser ? currentUser.avatar : "🧑‍🎓",
+                day: document.getElementById("fbDay").value,
+                meal: document.getElementById("fbMeal").value,
+                rating,
+                comment: document.getElementById("fbComment").value.trim(),
+                date: new Date().toLocaleDateString('pt-BR')
+            };
+
+            feedbacks.unshift(newFb);
+            localStorage.setItem('escola_feedbacks', JSON.stringify(feedbacks));
+
+            document.getElementById("fbComment").value = "";
+            document.getElementById("fbRating").value = "0";
+            document.querySelectorAll("#starRating span").forEach(s => s.classList.remove("active"));
+
+            renderFeedbacks();
+            updateStats();
+            showToast("Obrigado! Sua avaliação foi publicada.");
         }
 
-        const feedbackForm = document.getElementById('feedbackForm');
-        feedbackForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+        function renderFeedbacks() {
+            const container = document.getElementById("feedbackContainer");
+            const filter = document.getElementById("filterDay").value;
+            const isAdmin = checkIsAdmin(currentUser);
 
-            const activeUser = JSON.parse(localStorage.getItem('active_user'));
-            const name = document.getElementById('studentName').value.trim() || 'Estudante Anônimo';
-            const day = document.getElementById('feedbackDay').value;
-            const category = document.getElementById('feedbackCategory').value;
-            const rating = parseInt(selectedRatingInput.value);
-            const comment = document.getElementById('feedbackComment').value.trim();
-            const avatar = activeUser ? activeUser.avatar : '🧑‍🎓';
+            const filtered = filter === "TODOS" 
+                ? feedbacks 
+                : feedbacks.filter(f => f.day === filter);
 
-            const newFeedback = { name, day, category, rating, comment, avatar, date: new Date().toISOString() };
-
-            const feedbacks = JSON.parse(localStorage.getItem('school_feedbacks_v4')) || [];
-            feedbacks.push(newFeedback);
-            localStorage.setItem('school_feedbacks_v4', JSON.stringify(feedbacks));
-
-            feedbackForm.reset();
-            if (activeUser) {
-                document.getElementById('studentName').value = `${activeUser.name} (${activeUser.class})`;
+            if (filtered.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:1.5rem;">Nenhuma avaliação encontrada para este filtro.</p>`;
+                return;
             }
-            currentRating = 5;
-            selectedRatingInput.value = 5;
-            updateStarsUI(5);
 
-            loadFeedbacks();
-            alert('Feedback registrado com sucesso!');
-        });
+            container.innerHTML = filtered.map(f => `
+                <div class="feedback-item">
+                    <div class="feedback-item-header">
+                        <div class="feedback-author-info">
+                            <span style="font-size:1.3rem;">${f.avatar}</span>
+                            <h4>${escapeHTML(f.name)}</h4>
+                            <span class="category-tag">${escapeHTML(f.userClass)}</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.75rem;">
+                            <div style="color:#f59e0b; font-size:1.1rem; letter-spacing:2px;">
+                                ${"★".repeat(f.rating)}${"☆".repeat(5 - f.rating)}
+                            </div>
+                            ${isAdmin ? `<button class="btn-danger-sm" onclick="deleteFeedback(${f.id})">🗑️ Excluir</button>` : ''}
+                        </div>
+                    </div>
+                    <div class="feedback-meta">
+                        📅 <strong>${f.day}</strong> • 🍽️ ${f.meal} • 🕒 ${f.date}
+                    </div>
+                    <p style="font-size:0.95rem; color:var(--text-main);">${escapeHTML(f.comment)}</p>
+                </div>
+            `).join('');
+        }
 
-        filterDaySelect.addEventListener('change', loadFeedbacks);
-        filterRatingSelect.addEventListener('change', loadFeedbacks);
+        function updateStats() {
+            document.getElementById("totalFeedbacks").textContent = feedbacks.length;
+            document.getElementById("totalUsersCount").textContent = users.length;
+
+            if (feedbacks.length === 0) {
+                document.getElementById("avgRating").textContent = "0.0 ★";
+            } else {
+                const sum = feedbacks.reduce((acc, f) => acc + f.rating, 0);
+                const avg = (sum / feedbacks.length).toFixed(1);
+                document.getElementById("avgRating").textContent = `${avg} ★`;
+            }
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
     </script>
 </body>
 </html>
